@@ -1,6 +1,26 @@
 #!/usr/bin/perl
 # (c) Necrohol & goose121, 2026
 # Transpiler: Podman Quadlet (.container) -> Gentoo OpenRC Runner
+### systemd Quadlet thier useful on systemd 
+### easy etc in .container file 
+### and run like systemd units... quite convenient 
+### until you you want them on openrc boxes... 
+### this uses initfy and bit boilerplating... an openrc-run 
+### file with nearly the same but a few cavets 
+# A:  you still may need the docker-compse.yml
+## B Dockerfile 
+### C registry url ie dockerhub, quay.io etc... 
+### D you openrc-run file *** IMPORTANTLY
+### needs docker running,  podman-docker podman [symlinks] on Gentoo 
+### firecracker,  helmD , kubctl k3d err something running.. 
+### docker/ocio  compatible runner 
+### you quadlet 2 openrc-run script/s depends on..
+### E this is a best Effort to automate the conversation process 
+### you can Write ✍️ by hand  ✋️ openrc-run scripts 
+## but for newer users this can be a pain... 
+### and openrc dose not have nspawn 
+
+
 
 use strict;
 use warnings;
