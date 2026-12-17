@@ -1,6 +1,10 @@
 #!/usr/bin/perl
 # (c) goose121, 2017
 # Released under the MIT license
+### assumes noobs or crontab Daemon might not be running...
+### ie check timer ⏲️  or adds a portable openrc-run 
+### regardless of chron or not that mirrors systemd timer... 
+... 
 
 use warnings;
 #use strict;
