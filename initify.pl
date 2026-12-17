@@ -19,6 +19,8 @@ my $desc = "";
 my %opt;
 GetOptions(\%opt,
            "name=s",
+           "config|C=s",
+           "daemonize|D",
            "help|?") || pod2usage(2);
 pod2usage() if ($opt{help});
 
@@ -82,6 +84,9 @@ map {my @sep = split(/ /, $_, 2);
      push(@cmd_argl, $sep[1]);
 } @cmds_start;
 
+my $bg_line = $opt{daemonize} ? "command_background=\"yes\"\n" : "";
+my $cfg_line = (defined $opt{config} && length $opt{config}) ? "config=\"$opt{config}\"\n" : "";
+
 open(FH, '>', "$service") || die("Cannot create $service: $!\n");
 
 print FH <<"EOF";
@@ -89,7 +94,7 @@ print FH <<"EOF";
 
 command=$cmd_path[0]
 command_args="$cmd_argl[0]"
-pidfile=$pidfile
+${cfg_line}${bg_line}pidfile=$pidfile
 
 name="$svc_name"
 description="$desc"
@@ -111,6 +116,14 @@ initify - Convert systemd units to OpenRC init-files
 =head2 Options
 
 =over 12
+
+=item -C <file>, --config=<file>
+
+Specify a configuration file (e.g. YAML, INI, TOML)
+
+=item -D, --daemonize
+
+Run the service in the background (sets command_background="yes")
 
 =item -h, --help
 
