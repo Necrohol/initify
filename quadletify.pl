@@ -1,5 +1,6 @@
 #!/usr/bin/perl
 # (c) Necrohol & goose121, 2026
+### uses items of goose121 ie intify.. 
 # Transpiler: Podman Quadlet (.container) -> Gentoo OpenRC Runner
 ### systemd Quadlet thier useful on systemd 
 ### easy etc in .container file 
